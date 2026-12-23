@@ -150,12 +150,14 @@ in {
         2380    # etcd peer API
         9100    # Prometheus node-exporter
         10250   # Kubelet API
+        25565   # Minecraft TCP (Traefik)
         # Longhorn ports
         9500    # Longhorn Manager
         8000    # Longhorn Engine
       ];
       allowedUDPPorts = [
         8472    # Flannel VXLAN
+        24454   # Minecraft voice UDP (Traefik)
       ];
       # vrrp is keepalived related
       extraInputRules = ''
