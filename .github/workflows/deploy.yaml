@@ -23,7 +23,7 @@ on:
 
 jobs:
   deploy:
-    runs-on: arc-large
+    runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       max-parallel: 3
