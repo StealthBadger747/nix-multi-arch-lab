@@ -382,16 +382,16 @@
     },
     "nixpkgs-oci-authentik": {
       "locked": {
-        "lastModified": 1780902259,
-        "narHash": "sha256-q8yYEC5f1mFlQO9RGna4LTc9QrcvWunX6FYp83munkQ=",
+        "lastModified": 1798352418,
+        "narHash": "sha256-HyxoX4B6qSi9OVwY6Pu7vbnonVWqjkEUvfUGelIZ3W8=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "bd0ff2d3eac24699c3664d5966b9ef36f388e2ca",
+        "rev": "6aa7b2cef3e53e8098d6f01a7dc8f54b350f4957",
         "type": "github"
       },
       "original": {
         "owner": "NixOS",
-        "ref": "nixos-26.05",
+        "ref": "nixos-26.11",
         "repo": "nixpkgs",
         "type": "github"
       }
@@ -947,11 +947,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1781624611,
-        "narHash": "sha256-i68U91gEjkGCmrxmkikKwOAcyw5vhOSentLv/Mabw40=",
+        "lastModified": 1798414404,
+        "narHash": "sha256-KC8908+HsoPM+yq5nqLMjVFTHPiNAJEwaXr+opGN9rU=",
         "ref": "refs/heads/main",
-        "rev": "c2606a5fc885288f8587d0a5e4fefd8439d14c9d",
-        "revCount": 3,
+        "rev": "b40244803e50e9a9738ac97a7b52b0705eab208c",
+        "revCount": 5,
         "type": "git",
         "url": "ssh://git@github.com/StealthBadger747/ycotd-python-queue"
       },
