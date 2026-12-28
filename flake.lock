@@ -318,22 +318,6 @@
         "type": "github"
       }
     },
-    "nixpkgs-headplane": {
-      "locked": {
-        "lastModified": 1771591421,
-        "narHash": "sha256-q0MqLF3uyf/V/Kg1QUWwNjwdzpDQ1z1Th0qIE4bRp7s=",
-        "owner": "igor-ramazanov",
-        "repo": "nixpkgs",
-        "rev": "ded103369bda58eb03b9d4b7a879ff1e7cf781b4",
-        "type": "github"
-      },
-      "original": {
-        "owner": "igor-ramazanov",
-        "ref": "headplane-0.5.10",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
     "nixpkgs-lib": {
       "locked": {
         "lastModified": 1777168982,
@@ -381,6 +365,22 @@
       }
     },
     "nixpkgs-oci-authentik": {
+      "locked": {
+        "lastModified": 1798352418,
+        "narHash": "sha256-HyxoX4B6qSi9OVwY6Pu7vbnonVWqjkEUvfUGelIZ3W8=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "6aa7b2cef3e53e8098d6f01a7dc8f54b350f4957",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-26.11",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs-oci-headscale": {
       "locked": {
         "lastModified": 1798352418,
         "narHash": "sha256-HyxoX4B6qSi9OVwY6Pu7vbnonVWqjkEUvfUGelIZ3W8=",
@@ -515,22 +515,6 @@
         "owner": "nixos",
         "repo": "nixpkgs",
         "rev": "9ae611a455b90cf061d8f332b977e387bda8e1ca",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nixos",
-        "ref": "nixos-unstable",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
-    "nixpkgs-unstable-oci-headscale": {
-      "locked": {
-        "lastModified": 1773821835,
-        "narHash": "sha256-TJ3lSQtW0E2JrznGVm8hOQGVpXjJyXY2guAxku2O9A4=",
-        "owner": "nixos",
-        "repo": "nixpkgs",
-        "rev": "b40629efe5d6ec48dd1efba650c797ddbd39ace0",
         "type": "github"
       },
       "original": {
@@ -728,9 +712,9 @@
         "nixpkgs-aspen-proxmox": "nixpkgs-aspen-proxmox",
         "nixpkgs-bugatti-proxmox-nix": "nixpkgs-bugatti-proxmox-nix",
         "nixpkgs-giulia-proxmox": "nixpkgs-giulia-proxmox",
-        "nixpkgs-headplane": "nixpkgs-headplane",
         "nixpkgs-oci-aarch64-base": "nixpkgs-oci-aarch64-base",
         "nixpkgs-oci-authentik": "nixpkgs-oci-authentik",
+        "nixpkgs-oci-headscale": "nixpkgs-oci-headscale",
         "nixpkgs-pc24-proxmox": "nixpkgs-pc24-proxmox",
         "nixpkgs-proxmox-base": "nixpkgs-proxmox-base",
         "nixpkgs-unstable": "nixpkgs-unstable",
@@ -739,7 +723,6 @@
         "nixpkgs-unstable-giulia-proxmox": "nixpkgs-unstable-giulia-proxmox",
         "nixpkgs-unstable-oci-aarch64-base": "nixpkgs-unstable-oci-aarch64-base",
         "nixpkgs-unstable-oci-authentik": "nixpkgs-unstable-oci-authentik",
-        "nixpkgs-unstable-oci-headscale": "nixpkgs-unstable-oci-headscale",
         "nixpkgs-unstable-pc24-proxmox": "nixpkgs-unstable-pc24-proxmox",
         "nixpkgs-unstable-proxmox-base": "nixpkgs-unstable-proxmox-base",
         "nixpkgs-unstable-zagato": "nixpkgs-unstable-zagato",

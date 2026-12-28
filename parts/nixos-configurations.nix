@@ -75,67 +75,15 @@ in {
       };
     };
 
-    oci-headscale = inputs.nixpkgs-headplane.lib.nixosSystem {
-      system = null;
+    oci-headscale = mkHost {
+      nixpkgsInput = inputs.nixpkgs-oci-headscale;
+      system = "x86_64-linux";
       modules = [
-        { nixpkgs.hostPlatform.system = "x86_64-linux"; }
-        "${inputs.nixpkgs-headplane}/nixos/modules/virtualisation/oci-image.nix"
-        ./../modules/configs/nix-cache.nix
+        "${inputs.nixpkgs-oci-headscale}/nixos/modules/virtualisation/oci-image.nix"
         ./../modules/configs/common.nix
         ./../modules/hosts/oracle-cloud/free-x86.nix
         inputs.sops-nix.nixosModules.sops
       ];
-      specialArgs = {
-        pkgs-unstable = mkPkgsFrom inputs.nixpkgs-unstable-oci-headscale "x86_64-linux";
-      };
-      pkgs = import inputs.nixpkgs-headplane {
-        system = "x86_64-linux";
-        config = {
-          allowUnfree = true;
-          allowUnsupportedSystem = true;
-        };
-        overlays = [
-          (final: prev:
-            let
-              mk = prev.lib.systems.elaborate;
-            in {
-              lib = prev.lib // {
-                systems = (prev.lib.systems or { }) // {
-                  aarch64-darwin = mk "aarch64-darwin";
-                  aarch64-linux = mk "aarch64-linux";
-                  x86_64-linux = mk "x86_64-linux";
-                  x86_64-darwin = mk "x86_64-darwin";
-                  i686-linux = mk "i686-linux";
-                };
-              };
-              headplane = prev.headplane.overrideAttrs (old: {
-                pnpmDeps = old.pnpmDeps.overrideAttrs (_: {
-                  outputHashAlgo = "sha256";
-                  outputHash = "sha256-AYfEL3HSRg87I+Y0fkLthFSDWgHTg5u0DBpzn6KBn1Q=";
-                });
-                meta = (old.meta or { }) // {
-                  platforms = [ prev.stdenv.hostPlatform ];
-                  badPlatforms = [ ];
-                  broken = false;
-                };
-              });
-              headplane-ssh-wasm = prev.headplane-ssh-wasm.overrideAttrs (old: {
-                meta = (old.meta or { }) // {
-                  platforms = [ prev.stdenv.hostPlatform ];
-                  badPlatforms = [ ];
-                  broken = false;
-                };
-              });
-              hp_agent = prev.hp_agent.overrideAttrs (old: {
-                meta = (old.meta or { }) // {
-                  platforms = [ prev.stdenv.hostPlatform ];
-                  badPlatforms = [ ];
-                  broken = false;
-                };
-              });
-            })
-        ];
-      };
     };
 
     bugatti-proxmox-nix = mkHost {

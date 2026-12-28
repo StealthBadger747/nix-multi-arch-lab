@@ -1,4 +1,4 @@
-{ config, pkgs, pkgs-unstable, lib, ... }:
+{ config, pkgs, lib, ... }:
 let
   headscale_host = "oci-headscale";
   headscale_tld = "parawell.cloud";
@@ -8,9 +8,6 @@ let
   headplane_port = "3000";
   headplane_host = "127.0.0.1";
 in {
-  disabledModules = [ "services/networking/headscale.nix" ];
-  imports = [ "${pkgs-unstable.path}/nixos/modules/services/networking/headscale.nix" ];
-
   sops = {
     defaultSopsFile = ../../../secrets/secrets.yaml;
     defaultSopsFormat = "yaml";
@@ -47,12 +44,6 @@ in {
         mode = "0400";
       };
       headplane_headscale_api_key = {
-        sopsFile = ../../../secrets/hosts/oracle-cloud/free-x86.yaml;
-        owner = "headscale";
-        group = "headscale";
-        mode = "0400";
-      };
-      headplane_pre_authkey = {
         sopsFile = ../../../secrets/hosts/oracle-cloud/free-x86.yaml;
         owner = "headscale";
         group = "headscale";
@@ -97,7 +88,6 @@ in {
       enable = true;
       address = "127.0.0.1";
       port = 8080;
-      package = pkgs-unstable.headscale;
       settings = {
         server_url = "https://${headscale_fqdn}";
         dns = {
@@ -107,8 +97,7 @@ in {
           nameservers.global = [ "1.1.1.1" "1.0.0.1" "2606:4700:4700::1111" "2606:4700:4700::1001" ];
         };
         policy.mode = "database";
-        oidc = lib.mkForce { # lib.mkForce was a hack to deal with the options for headscale being defined by 25.1 nixos stable, but 
-                             # I wanted to use 26.1 on the nixos unstable branch. However the options conflicted.
+        oidc = {
           issuer =
             "https://authentik.parawell.cloud/application/o/test-headscale/";
           client_id = "FylC3SexPmVQagmIx7mT1FrmXpzpjHdQzykXRfMK";
@@ -156,38 +145,24 @@ in {
         server = {
           host = headplane_host;
           port = lib.toInt headplane_port;
+          base_url = "https://${headscale_fqdn}";
           cookie_secret_path = config.sops.secrets.headplane_cookie_secret.path;
           cookie_secure = true;
         };
         integration = {
-          agent = {
-            enabled = true;
-            pre_authkey_path = config.sops.secrets.headplane_pre_authkey.path;
-          };
+          agent.enabled = true;
+          proc.enabled = true;
         };
         headscale = {
           url = "https://${headscale_fqdn}";
-          config_path = "${(pkgs.formats.yaml {}).generate "headscale.yml" (
-            lib.recursiveUpdate
-            config.services.headscale.settings
-            {
-              tls_cert_path = "/dev/null";
-              tls_key_path = "/dev/null";
-              policy.path = "/dev/null";
-            }
-          )}";
-          config_strict = true;
+          api_key_path = config.sops.secrets.headplane_headscale_api_key.path;
         };
-        integration.proc.enabled = true;
         oidc = {
           issuer = "https://authentik.parawell.cloud/application/o/test-headscale/";
           client_id = "FylC3SexPmVQagmIx7mT1FrmXpzpjHdQzykXRfMK";
           client_secret_path = config.sops.secrets.headplane_oidc_client_secret.path;
           disable_api_key_login = false;
           token_endpoint_auth_method = "client_secret_basic";
-          headscale_api_key_path = config.sops.secrets.headplane_headscale_api_key.path;
-          redirect_uri = "https://${headscale_fqdn}/admin/oidc/callback";
-          user_storage_file = "/var/lib/headplane/users.json";
         };
       };
     };

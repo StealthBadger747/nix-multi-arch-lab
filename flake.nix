@@ -27,6 +27,7 @@
     nixpkgs-proxmox-base.url = "github:NixOS/nixpkgs/nixos-25.11";
     nixpkgs-pc24-proxmox.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-oci-authentik.url = "github:NixOS/nixpkgs/nixos-26.11";
+    nixpkgs-oci-headscale.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-bugatti-proxmox-nix.url = "github:NixOS/nixpkgs/nixos-25.11";
     nixpkgs-giulia-proxmox.url = "github:NixOS/nixpkgs/nixos-25.11";
     nixpkgs-aspen-proxmox.url = "github:NixOS/nixpkgs/nixos-26.05";
@@ -36,7 +37,6 @@
     nixpkgs-unstable-proxmox-base.url = "github:nixos/nixpkgs/nixos-unstable";
     nixpkgs-unstable-pc24-proxmox.url = "github:nixos/nixpkgs/nixos-unstable";
     nixpkgs-unstable-oci-authentik.url = "github:nixos/nixpkgs/nixos-unstable";
-    nixpkgs-unstable-oci-headscale.url = "github:nixos/nixpkgs/nixos-unstable";
     nixpkgs-unstable-bugatti-proxmox-nix.url = "github:nixos/nixpkgs/nixos-unstable";
     nixpkgs-unstable-zagato.url = "github:nixos/nixpkgs/nixos-unstable";
     nixpkgs-unstable-giulia-proxmox.url = "github:nixos/nixpkgs/nixos-unstable";
@@ -50,9 +50,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     flake-parts.url = "github:hercules-ci/flake-parts";
-    nixpkgs-headplane = {
-      url = "github:igor-ramazanov/nixpkgs/headplane-0.5.10";
-    };
     ycotd-python-queue = {
       url = "git+ssh://git@github.com/StealthBadger747/ycotd-python-queue";
       inputs.nixpkgs.follows = "nixpkgs-oci-authentik";
